@@ -199,6 +199,10 @@ test("op=help returns the runtime's own parameter schema", async () => {
   const real = textOf(await execute(tools[0], { op: "help", input: "lookup" }));
   assert.match(real, /lookup: context_lookup/);
   assert.match(real, /"question"/);
+  // The runtime's description names its own tool; help points at the facade instead.
+  const body = real.split("\n").slice(2).join("\n");
+  assert.doesNotMatch(body, /context_lookup|context_expand/);
+  assert.match(body, /context` \(op `lookup`\)/);
   const { api: directApi, tools: directTools, handlers: directHandlers } = fakeHost({
     transparentCompact: { mainAgentLookup: true },
   });

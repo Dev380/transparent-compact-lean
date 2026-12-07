@@ -337,10 +337,14 @@ function formatHelp(requested: string | undefined, tools: Map<string, CapturedTo
   return [
     `${operation}: ${toolName}`,
     "",
-    tool.description ?? "",
-    "",
-    "Parameters:",
-    JSON.stringify(tool.parameters, null, 2),
+    renameTools(
+      [
+        tool.description ?? "",
+        "",
+        "Parameters:",
+        JSON.stringify(tool.parameters, null, 2),
+      ].join("\n"),
+    ),
   ].join("\n");
 }
 
