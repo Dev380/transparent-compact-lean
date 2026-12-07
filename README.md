@@ -97,6 +97,9 @@ Field names from the old tools are renamed rather than rejected: `query` becomes
   change can move them. See `MAINTENANCE.md` before upgrading.
 - Historical messages recorded before this package was installed still name the old tools.
   They are evidence of what was written, not live instructions.
+- The rename is textual, so a retained read or retrieved excerpt that itself contains the
+  literal string `context_lookup` (for example, this package's own source) is rewritten too.
+  The names do not otherwise appear in recorded commands or file contents.
 
 ## Development
 
