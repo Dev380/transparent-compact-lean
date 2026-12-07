@@ -21,7 +21,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 26.12.1
-          cache: false
 
       - run: npm ci --ignore-scripts
 
