@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@foliox/transparent-compact-pi/extensions/index.ts": ["./types/transparent-compact.d.ts"],
+      "@foliox/transparent-compact-pi/extensions/lib/config.ts": ["./types/transparent-compact-config.d.ts"]
+    }
+  },
+  "include": ["index.ts", "scripts/*.ts"]
+}

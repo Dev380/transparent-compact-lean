@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "estimator": "fixed character proxy: ceil(characters / 4)",
+  "piVersion": "1.7.0",
+  "method": "One Pi process per variant and mode, empty cwd, HOME and agent dir, no auth, no skills, no context files, with a no-extension run subtracted. Counts every active tool's name, description and schema, its system-prompt snippet, and its guidelines, plus anything before_agent_start adds. Built-in tools, slash commands and runtime UI are excluded.",
+  "note": "Both extensions register their tools as active, non-deferred tools. Direct mode uses transparentCompact.mainAgentLookup=true. The skill description is excluded because no skills are loaded in the measurement.",
+  "subagent": {
+    "upstream": {
+      "tokens": 510,
+      "tools": [
+        {
+          "name": "context_lookup",
+          "tokens": 305
+        },
+        {
+          "name": "context_expand",
+          "tokens": 205
+        }
+      ]
+    },
+    "lean": {
+      "tokens": 294,
+      "tools": [
+        {
+          "name": "context",
+          "tokens": 294
+        }
+      ]
+    },
+    "savedTokens": 216,
+    "savedPercent": 42.4
+  },
+  "direct": {
+    "upstream": {
+      "tokens": 1305,
+      "tools": [
+        {
+          "name": "context_list_entries",
+          "tokens": 345
+        },
+        {
+          "name": "context_search",
+          "tokens": 541
+        },
+        {
+          "name": "context_show_entry",
+          "tokens": 419
+        }
+      ]
+    },
+    "lean": {
+      "tokens": 294,
+      "tools": [
+        {
+          "name": "context",
+          "tokens": 294
+        }
+      ]
+    },
+    "savedTokens": 1011,
+    "savedPercent": 77.5
+  }
+}
